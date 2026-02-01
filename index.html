@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Meal Genius - AI-Powered Meal Planning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1>🍽️ Budget Meal Genius</h1>
+            <p class="tagline">Your AI-powered budget-friendly meal planner</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Input Form Section -->
+        <section class="input-section" id="inputSection">
+            <div class="card">
+                <h2>Plan Your Week</h2>
+                <form id="mealPlanForm">
+                    <!-- Budget Input -->
+                    <div class="form-group">
+                        <label for="budget">Weekly Budget (₹)</label>
+                        <input 
+                            type="number" 
+                            id="budget" 
+                            name="budget" 
+                            min="500" 
+                            max="10000" 
+                            value="2000" 
+                            required
+                        >
+                        <small>Enter your weekly grocery budget</small>
+                    </div>
+
+                    <!-- Number of People -->
+                    <div class="form-group">
+                        <label for="people">Number of People</label>
+                        <input 
+                            type="number" 
+                            id="people" 
+                            name="people" 
+                            min="1" 
+                            max="10" 
+                            value="2" 
+                            required
+                        >
+                    </div>
+
+                    <!-- Diet Type -->
+                    <div class="form-group">
+                        <label>Diet Type</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="dietType" value="vegetarian" checked>
+                                <span>Vegetarian</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="dietType" value="vegan">
+                                <span>Vegan</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="dietType" value="nonveg">
+                                <span>Non-Veg</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="dietType" value="eggetarian">
+                                <span>Eggetarian</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Dietary Restrictions -->
+                    <div class="form-group">
+                        <label>Dietary Restrictions</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="restrictions" value="dairy-free">
+                                <span>Dairy-Free</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="restrictions" value="gluten-free">
+                                <span>Gluten-Free</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="restrictions" value="nut-free">
+                                <span>Nut-Free</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Meals Per Day -->
+                    <div class="form-group">
+                        <label for="mealsPerDay">Meals Per Day</label>
+                        <select id="mealsPerDay" name="mealsPerDay" required>
+                            <option value="2">2 Meals</option>
+                            <option value="3" selected>3 Meals</option>
+                            <option value="4">4 Meals</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary">
+                        Generate My Meal Plan ✨
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Results Section (Hidden Initially) -->
+        <section class="results-section hidden" id="resultsSection">
+            <!-- Budget Summary -->
+            <div class="card budget-summary" id="budgetSummary">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="regenerateBtn">
+                    🔄 Regenerate Plan
+                </button>
+                <button class="btn btn-success" id="downloadBtn">
+                    📥 Download Grocery List
+                </button>
+                <button class="btn btn-outline" id="backBtn">
+                    ← Back to Form
+                </button>
+            </div>
+
+            <!-- Meal Plan -->
+            <div class="card">
+                <h2>📅 Your 7-Day Meal Plan</h2>
+                <div id="mealPlan" class="meal-plan-grid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Grocery List -->
+            <div class="card">
+                <h2>🛒 Grocery Shopping List</h2>
+                <div id="groceryList" class="grocery-list">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Made with ❤️ for budget-conscious food lovers</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
